@@ -129,6 +129,11 @@ The Console spend limit is the outer cap.
 - Timers from section 4 above; morning brief (Listing 11) written to `journal/` and pushed.
 - Promotion past paper requires `/etc/claude-fund/approvals/<id>.approved`, created by the
   operator. Stop after the first brief.
+- API-key exposure: headless runs load `ANTHROPIC_API_KEY` from `research.env` into the
+  process environment, so any Bash call (`env`, `printenv`, `cat /proc/self/environ`) can
+  print it, and the guard's string matching does not stop that. Close this before the
+  timers go live, e.g. keep the key out of the Bash tool's environment, and rely on the
+  Console spend limit and a key scoped to this server as the backstop.
 
 ## 6. Build steps
 

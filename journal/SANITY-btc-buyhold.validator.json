@@ -1,0 +1,88 @@
+{
+  "id": "SANITY-btc-buyhold",
+  "author": "validator",
+  "strategy": "research/sanity/btc_buyhold.py",
+  "sanity_run": true,
+  "inputs": [
+    {
+      "path": "data/bybit/BTCUSDT_1d.parquet",
+      "sha256": "d3638f61b7a0d530c8d50006b38f80248bdf59b75a18c0e5ed150d44d5515632"
+    },
+    {
+      "path": "data/bybit/BTCUSDT_funding.parquet",
+      "sha256": "2b02a3a7ddd51bd748e58138de781a6e3ea395722754cc5e7a4ffb15754cbe34"
+    },
+    {
+      "path": "data/bybit/BTCUSDT_market.json",
+      "sha256": "24494f87f980472721d2a5c80479ecb6d9706425023add090d8c90244bd2cf8e"
+    }
+  ],
+  "costs": {
+    "fee_bps": 6.0,
+    "slip_bps": 5.0,
+    "cost_mult": 2.0,
+    "funding": "actual rate at each settlement"
+  },
+  "sample": {
+    "first_bar": "2020-03-25 00:00:00+00:00",
+    "last_bar": "2026-12-09 00:00:00+00:00",
+    "bars": 2451,
+    "bars_per_year": 365.0
+  },
+  "gates": [
+    {
+      "gate": 1,
+      "name": "no look-ahead",
+      "value": "60 cut-offs identical",
+      "rule": "shift test passes",
+      "result": "PASS"
+    },
+    {
+      "gate": 2,
+      "name": "sample size",
+      "value": 0,
+      "rule": "round trips >= 100",
+      "result": "FAIL"
+    },
+    {
+      "gate": 3,
+      "name": "costs",
+      "value": 2.0334,
+      "rule": "net return at 2x costs > 0",
+      "result": "PASS"
+    },
+    {
+      "gate": 4,
+      "name": "unseen data",
+      "value": -0.643,
+      "rule": "Sharpe >= 0.5 on last 30% (2024-12-04 on)",
+      "result": "FAIL"
+    },
+    {
+      "gate": 5,
+      "name": "walk-forward",
+      "value": "4 of 6 [4.587, -0.682, 0.343, 0.826, 0.742, -0.6]",
+      "rule": "profitable in >= 5 of 6",
+      "result": "FAIL"
+    },
+    {
+      "gate": 6,
+      "name": "significance",
+      "value": "t=1.49 (SR=0.57, Y=6.71)",
+      "rule": "t > 3.0",
+      "result": "FAIL"
+    },
+    {
+      "gate": 7,
+      "name": "selection bias",
+      "value": "DSR=0.932 (N=1)",
+      "rule": "DSR >= 0.95",
+      "result": "FAIL"
+    }
+  ],
+  "verdict": "REJECT",
+  "failed_gate": "sample size",
+  "n_trials_to_date": 1,
+  "sr_per_bar": 0.03008104643429264,
+  "ts": "2026-12-10T11:27:03Z"
+}
